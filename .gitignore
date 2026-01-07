@@ -1,0 +1,15 @@
+node_modules/
+
+*.db
+*.sqlite
+json.sqlite
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.zip
+*.rar
+*.7z

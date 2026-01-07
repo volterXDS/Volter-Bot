@@ -1,0 +1,176 @@
+# ---------------------------------------------------------------------
+# VOLTER BOT YAPILANDIRMA DOSYASI
+# ---------------------------------------------------------------------
+# Bu dosya botun tüm ayarlarını içerir. Lütfen dikkatlice doldurunuz.
+# Eksik veya hatalı doldurulan alanlar botun çalışmasını engelleyebilir.
+# ---------------------------------------------------------------------
+
+# --- TEMEL AYARLAR ---
+# token: Botunuzun Discord Developer Portal'dan aldığı token.
+# clientId: Botunuzun ID'si (Application ID).
+# guildId: Botun çalışacağı ana sunucunun ID'si.
+# color: Embed mesajlarında kullanılacak ana renk kodu (HEX).
+token: "BOT_TOKENINIZI_BURAYA_YAZIN"
+clientId: "BOT_ID_BURAYA"
+guildId: "SUNUCU_ID_BURAYA"
+color: "#800080"
+
+# ---------------------------------------------------------------------
+# DESTEK SİSTEMİ (TICKET)
+# Kullanıcıların yetkililerle özel iletişim kurabileceği sistem.
+# ---------------------------------------------------------------------
+Destek:
+  durum: "açık" # Sistem durumu: "açık" veya "kapalı"
+  log: "LOG_KANAL_ID" # Destek taleplerinin loglanacağı kanal ID'si
+  kategori: "KATEGORI_ID" # Destek kanallarının açılacağı kategori ID'si
+  yetkili_rol: ["YETKILI_ROL_ID"] # Destek taleplerini görebilecek yetkili rol ID'leri
+  EmbedMesaj:
+    title: "Volter Destek Sistemi"
+    description: "Hangi konuda destek almak istiyorsanız lütfen aşağıdan o butona tıklayınız."
+    thumbnail: "" # İsteğe bağlı, boş bırakılabilir
+    color: "#800080"
+    footer:
+      text: "Volter Bot Destek Sistemi"
+      url: ""
+    author:
+      name: "Volter Destek"
+      url: ""
+    image: "" # İsteğe bağlı, büyük görsel
+  
+  TalepAçılışEmbedMesaj:
+    title: "Talebinize hoş geldiniz."
+    description: "Talep **{kategori}** kategorisinde başarıyla oluşturuldu. Yetkililer en kısa sürede dönecektir."
+    color: "#800080"
+
+  Kategoriler:
+    - kategori:
+        isim: "Genel Destek"
+        emoji: "🎧"
+        açıklama: "Genel sorularınız için."
+    - kategori:
+        isim: "Teknik Destek"
+        emoji: "🛠️"
+        açıklama: "Teknik sorunlar için."
+    - kategori:
+        isim: "Şikayet"
+        emoji: "⚠️"
+        açıklama: "Şikayetleriniz için."
+
+# ---------------------------------------------------------------------
+# ÖNERİ SİSTEMİ
+# Kullanıcıların sunucu için öneri sunabileceği sistem.
+# ---------------------------------------------------------------------
+ÖneriSistemi:
+  durum: "açık"
+  log: "LOG_KANAL_ID" # Tüm önerilerin loglanacağı kanal (isteğe bağlı)
+  kullanabilir_kanal: "ONERI_KANAL_ID" # Öneri komutunun çalışacağı kanal
+  cooldown: "10 saniye"
+  tepki1: "✅"
+  tepki2: "❌"
+
+# ---------------------------------------------------------------------
+# MODERASYON SİSTEMİ
+# Ban, Kick, Mute, Warn gibi işlemlerin logları.
+# ---------------------------------------------------------------------
+ModerasyonSistemi:
+  durum: "açık"
+  ban_log: "LOG_KANAL_ID"
+  mute_log: "LOG_KANAL_ID"
+  warn_log: "LOG_KANAL_ID"
+  yetkili_roller: ["YETKILI_ROL_ID"] # Moderasyon komutlarını kullanabilecek roller
+
+# ---------------------------------------------------------------------
+# SIRALAMA (RANK) SİSTEMİ
+# Kullanıcıların mesaj ve ses aktivitelerine göre seviye atlaması.
+# ---------------------------------------------------------------------
+SıralamaSistemi:
+  durum: "açık"
+  mesajXp: 10 # Mesaj başına kazanılan XP
+  sesXp: 20 # Seste dakika başına kazanılan XP
+  çarpanlar: # Belirli rollere ekstra XP kazandırabilirsiniz
+    - rol: "ROL_ID_1"
+      değer: 1.5 # 1.5 kat daha fazla XP
+    - rol: "ROL_ID_2"
+      değer: 2.0
+
+# ---------------------------------------------------------------------
+# SIKÇA SORULAN SORULAR (SSS)
+# Kullanıcıların merak ettiği soruları listeleyen menü.
+# ---------------------------------------------------------------------
+SıkçaSorulanSorularSistemi:
+  durum: "açık"
+  EmbedMesaj:
+    title: "Volter | Bilgi Merkezi"
+    description: "Merak ettiğiniz soruların cevaplarını aşağıda bulabilirsiniz."
+    color: "#800080"
+  Sorular:
+    - değer:
+        soru: "Nasıl yetkili olurum?"
+        cevap: "Yetkili alımları için duyuruları takip ediniz."
+    - değer:
+        soru: "Kurallar nelerdir?"
+        cevap: "Sunucu kuralları kanalına göz atınız."
+
+# ---------------------------------------------------------------------
+# BOOST SİSTEMİ
+# Sunucuya boost basıldığında özel mesaj atma.
+# ---------------------------------------------------------------------
+BoostSistemi:
+  durum: "açık"
+  sunucu: "SUNUCU_ID"
+  kanal: "LOG_KANAL_ID"
+  booster_rol: "BOOSTER_ROL_ID"
+  Embed:
+    description: "Sunucumuza destek veren harika insanlar!"
+    color: "#ff73fa"
+    image: ""
+    thumbnail: ""
+    footer: "Volter Boost Sistemi"
+
+# ---------------------------------------------------------------------
+# ÖZEL ODA SİSTEMİ
+# Kullanıcıların kendi geçici sesli odalarını oluşturması.
+# ---------------------------------------------------------------------
+OzelOdaSistemi:
+  durum: "açık"
+  kategoriID: "KATEGORI_ID" # Odaların açılacağı kategori
+  olusturKanalID: "SES_KANALI_ID" # Kullanıcının girmesi gereken 'Oda Oluştur' kanalı
+  varsayilanIsim: "║ 👤 {kullanıcı} Odası"
+  Embed:
+    renk: "#800080"
+    baslik: "Odanı Yönet"
+    aciklama: "Aşağıdaki butonlarla odanı yönetebilirsin."
+
+# ---------------------------------------------------------------------
+# KORUMA (GUARD) SİSTEMİ
+# Sunucu güvenliği için temel korumalar.
+# ---------------------------------------------------------------------
+KorumaSistemi:
+  durum: "açık"
+  kufur_engel: true
+  reklam_engel: true
+  capslock_engel: true
+  spam_engel: true
+  spam_limit: 5 # 5 saniye içinde kaç mesaj atarsa spam sayılır
+  muaf_roller: ["YETKILI_ROL_ID"] # Korumadan etkilenmeyecek roller
+  muaf_kanallar: [] # Korumadan etkilenmeyecek kanallar
+  uyari_mesaji: "⚠️ {kullanıcı}, bu sunucuda **{tur}** yapmak yasaktır!"
+
+# ---------------------------------------------------------------------
+# İSTATİSTİK SİSTEMİ
+# ---------------------------------------------------------------------
+IstatistikSistemi:
+  durum: "açık"
+  log_kanali: "LOG_KANAL_ID"
+
+# ---------------------------------------------------------------------
+# OTOMATİK ROL (SÜRELİ)
+# Sunucuya katılanlara belirli süre sonra rol verme.
+# ---------------------------------------------------------------------
+OtomatikRolSistemi: 
+  durum: "açık"
+  roller:
+    - sure: "4 gun"
+      rol: "ROL_ID"
+    - sure: "1 hafta"
+      rol: "ROL_ID"
